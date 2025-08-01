@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8">
+    <title>贺涛升学宴邀请函</title>
+    <style>
+        html, body {
+            height: 100vh;
+            width: 100vw;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            /* 一开始不显示背景图 */
+            background: #fffbe6;
+            color: #fbe6b2;
+            font-family: "楷体", "KaiTi", serif;
+            overflow: hidden;
+            background-image: none;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        .envelope-bg {
+            position: fixed;
+            left: 0; top: 0;
+            width: 100vw; height: 100vh;
+            background: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            transition: opacity 0.6s;
+        }
+        .envelope {
+            width: 480px;
+            height: 300px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.6s;
+        }
+        .envelope .flap {
+            position: absolute;
+            top: 0; left: 0;
+            width: 480px; height: 150px;
+            background: #fbe6b2;
+            border-radius: 0 0 240px 240px/0 0 150px 150px;
+            z-index: 2;
+            transition: transform 0.6s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .envelope .body {
+            position: absolute;
+            top: 90px; left: 0;
+            width: 480px; height: 210px;
+            background: #fffbe6;
+            border-radius: 0 0 20px 20px;
+            z-index: 1;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+        }
+        .envelope .seal {
+            position: absolute;
+            left: 50%; top: 120px;
+            transform: translateX(-50%);
+            width: 90px; height: 90px;
+            background: #e6c97a;
+            border-radius: 50%;
+            border: 4px solid #fbe6b2;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            color: #bfa45a;
+            font-family: "楷体", "KaiTi", serif;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+        }
+        .envelope .seal::after {
+            content: "邀";
+        }
+        .envelope.open .flap {
+            transform: rotateX(120deg);
+        }
+        .envelope.open {
+            transform: scale(0.8) translateY(-100px);
+        }
+        .envelope-bg.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .invitation {
+            width: 500px;
+            height: 420px;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            font-family: "楷体", "KaiTi", serif;
+            z-index: 1;
+            display: none;
+        }
+        .title {
+            font-size: 60px;
+            font-weight: bold;
+            letter-spacing: 10px;
+            margin-bottom: 10px;
+            color: #fbe6b2;
+            font-family: "楷体", "KaiTi", serif;
+        }
+        .subtitle {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #fbe6b2;
+            letter-spacing: 2px;
+            font-family: "楷体", "KaiTi", serif;
+             line-height: 0.5;
+        }
+        .main {
+            font-size: 22px;
+            margin: 30px 0 20px 0;
+            color: #fbe6b2;
+            text-align: left;
+            line-height: 2;
+            font-family: "楷体", "KaiTi", serif;
+        }
+        .info {
+            font-size: 20px;
+            margin: 30px 0 10px 0;
+            color: #fbe6b2;
+            text-align: left;
+            font-family: "楷体", "KaiTi", serif;
+        }
+        .info strong {
+            font-weight: bold;
+            font-size: 22px;
+        }
+        .signature {
+            font-size: 22px;
+            margin-top: 40px;
+            text-align: right;
+            color: #fbe6b2;
+            font-family: "楷体", "KaiTi", serif;
+        }
+        @media (max-width: 700px), (max-height: 500px) {
+            .invitation {
+                width: 95vw;
+                height: auto;
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                text-align: center;
+            }
+            .title { font-size: 38px; }
+            .subtitle { font-size: 20px; }
+            .main, .info, .signature { font-size: 16px; }
+            .envelope { width: 90vw; height: 56vw; min-width: 220px; min-height: 140px;}
+            .envelope .flap { width: 90vw; height: 28vw; min-width: 220px; min-height: 70px;}
+            .envelope .body { width: 90vw; height: 35vw; min-width: 220px; min-height: 70px;}
+            .envelope .seal { width: 16vw; height: 16vw; min-width: 40px; min-height: 40px; font-size: 6vw;}
+        }
+    </style>
+</head>
+<body>
+    <div class="envelope-bg" id="envelopeBg">
+        <div class="envelope" id="envelope">
+            <div class="flap"></div>
+            <div class="body"></div>
+            <div class="seal"></div>
+        </div>
+    </div>
+    <div class="invitation" id="invitationCard">
+        <br><br>
+        <div class="subtitle">贺涛の升学宴</div>
+        <div class="main">
+            各位帅气的小哥哥，漂亮的小姐姐：<br>
+            &emsp;&emsp;十年寒窗迎捷报<br>
+            &emsp;&emsp;一生韶华亦可期<br>
+            &emsp;&emsp;你们高大威猛，无敌帅气，英俊潇洒，风流倜傥，才华横溢，学富五车的贺涛已然稳稳拿下高考，前途无限光明。现如今他猖狂的不能，还请大家速速参加他的升学宴，趁此机会大快朵颐，莫要放过此等良机！届时，贺涛还会高歌一曲，供大家欣赏。<br>
+        </div>
+        <div class="info">
+            <strong>时&nbsp;&nbsp;间：</strong>2025年8月16日  中午12:00<br>
+            <strong>地&nbsp;&nbsp;点：</strong>宿松县龙门路惠源美食城四楼402厅<br>
+        </div>
+        <div class="signature">
+            贺涛  敬邀
+        </div>
+        </div>
+    </div>
+    <script>
+        const envelope = document.getElementById('envelope');
+        const envelopeBg = document.getElementById('envelopeBg');
+        const invitationCard = document.getElementById('invitationCard');
+        envelope.onclick = function() {
+            envelope.classList.add('open');
+            setTimeout(() => {
+                envelopeBg.classList.add('hide');
+                // 只显示一张背景图，居中显示
+                document.body.style.backgroundImage = "url('./image.png')";
+                document.body.style.backgroundSize = "contain";
+                document.body.style.backgroundRepeat = "no-repeat";
+                document.body.style.backgroundPosition = "center";
+                invitationCard.style.display = 'block';
+            }, 700);
+        };
+    </script>
+</body>
+</html>
